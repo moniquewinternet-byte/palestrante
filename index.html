@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monique Wasserman</title>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Doto&family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:          #0A1018;
+      --azul:        #0057B8;
+      --azul-claro:  #5E9FE0;
+      --laranja:     #FF6B2B;
+      --rosa:        #FF3E8A;
+      --texto:       #E8EEF6;
+      --texto-muted: #8A9BB0;
+      --grad: linear-gradient(135deg, var(--laranja), var(--rosa), var(--azul));
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      font-family: 'Inter', sans-serif;
+      color: var(--texto);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 48px 20px 80px;
+    }
+
+    /* JANELA MAC */
+    .janela {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.3);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .janela-barra {
+      background: rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+    .dot-r { background: var(--laranja); box-shadow: 0 0 6px var(--laranja); }
+    .dot-g { background: var(--rosa);    box-shadow: 0 0 6px var(--rosa); }
+    .dot-b { background: var(--azul-claro); box-shadow: 0 0 6px var(--azul-claro); }
+    .janela-label {
+      font-size: 12px;
+      color: var(--texto-muted);
+      margin-left: 6px;
+      letter-spacing: .5px;
+    }
+    .janela-corpo { padding: 32px 32px 28px; }
+
+    /* HERO */
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+    .hero-titulo {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(38px, 9vw, 68px);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--texto);
+    }
+    .hero-titulo .acento {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--texto-muted);
+      margin-top: 20px;
+    }
+    .hero-sub strong { color: var(--texto); font-weight: 500; }
+
+    /* SEÇÃO TÍTULO */
+    .secao-titulo {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--azul-claro);
+      margin-bottom: 22px;
+    }
+
+    /* CREDENCIAIS */
+    .cred-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .cred-item {
+      background: rgba(0,87,184,0.1);
+      border: 1px solid rgba(0,87,184,0.2);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+    .cred-numero {
+      font-family: 'Doto', monospace;
+      font-size: 26px;
+      color: var(--azul-claro);
+      display: block;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .cred-label {
+      font-size: 13px;
+      color: var(--texto-muted);
+      line-height: 1.5;
+    }
+
+    /* PALESTRAS GRID */
+    .palestras-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    /* CARD PALESTRA */
+    .palestra-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .palestra-card.com-link {
+      text-decoration: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .palestra-card.com-link:hover {
+      border-color: rgba(94,159,224,0.35);
+      box-shadow: 0 4px 20px rgba(0,87,184,0.2);
+    }
+
+    .palestra-flyer {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .palestra-info {
+      padding: 14px 14px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .palestra-evento {
+      font-family: 'Doto', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--laranja);
+      text-transform: uppercase;
+    }
+    .palestra-titulo {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--texto);
+      line-height: 1.4;
+    }
+    .palestra-desc {
+      font-size: 12px;
+      color: var(--texto-muted);
+      line-height: 1.55;
+      margin-top: 2px;
+    }
+    .palestra-ver {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--azul-claro);
+      margin-top: 6px;
+    }
+    .palestra-card.com-link:hover .palestra-ver {
+      color: var(--rosa);
+    }
+
+    /* CARD YOUTUBE */
+    .palestras-youtube {
+      margin-top: 14px;
+    }
+    .palestra-card-yt {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      text-decoration: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .palestra-card-yt:hover {
+      border-color: rgba(94,159,224,0.35);
+      box-shadow: 0 4px 20px rgba(0,87,184,0.2);
+    }
+    .yt-icon-wrap {
+      background: rgba(255,62,138,0.08);
+      border-right: 1px solid rgba(255,255,255,0.07);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .yt-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--grad);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .yt-info {
+      padding: 16px 18px;
+    }
+    .yt-label {
+      font-family: 'Doto', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--laranja);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .yt-titulo {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--texto);
+      margin-bottom: 4px;
+    }
+    .yt-desc {
+      font-size: 12px;
+      color: var(--texto-muted);
+    }
+
+    /* WHATSAPP */
+    .wpp-intro {
+      font-size: 15px;
+      color: var(--texto-muted);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .wpp-intro strong { color: var(--texto); font-weight: 500; }
+
+    .btn-wpp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: var(--grad);
+      color: #fff;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 4px 24px rgba(255,107,43,0.25), 0 2px 8px rgba(255,62,138,0.15);
+      transition: opacity .2s, transform .15s;
+    }
+    .btn-wpp:hover { opacity: .88; transform: translateY(-1px); }
+    .btn-wpp:active { transform: translateY(1px); }
+
+    .wpp-obs {
+      font-size: 12px;
+      color: var(--texto-muted);
+      text-align: center;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    /* RODAPÉ */
+    .rodape {
+      font-family: 'Doto', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--texto-muted);
+      text-align: center;
+      padding: 24px;
+      opacity: .4;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 480px) {
+      .janela-corpo { padding: 22px 18px; }
+      .cred-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .palestras-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="janela">
+    <div class="janela-barra">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-g"></div>
+      <div class="dot dot-b"></div>
+      <span class="janela-label">monique.wasserman</span>
+    </div>
+    <div class="janela-corpo">
+      <p class="hero-eyebrow">palestrante · mentora · conteúdo</p>
+      <h1 class="hero-titulo">Monique<br><span class="acento">Wasserman</span></h1>
+      <p class="hero-sub">
+        <strong>15 anos implementando tecnologia dentro de empresas grandes.</strong>
+        Na BRF, fui responsável por uma plataforma de aprendizagem para 110 mil funcionários.
+        Na SC Johnson, liderei o projeto que levou a empresa ao 3º lugar no GPTW Brasil.<br><br>
+        Hoje levo esse histórico para palestras corporativas, mentorias, participações em podcasts e criação de conteúdo. Sempre com quem viveu o problema por dentro.
+      </p>
+    </div>
+  </div>
+
+  <!-- CREDENCIAIS -->
+  <div class="janela">
+    <div class="janela-barra">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-g"></div>
+      <div class="dot dot-b"></div>
+      <span class="janela-label">autoridade.log</span>
+    </div>
+    <div class="janela-corpo">
+      <div class="cred-grid">
+        <div class="cred-item">
+          <span class="cred-numero">15</span>
+          <p class="cred-label">anos de carreira corporativa em grandes empresas</p>
+        </div>
+        <div class="cred-item">
+          <span class="cred-numero">110k</span>
+          <p class="cred-label">funcionários impactados com plataforma de aprendizagem na BRF</p>
+        </div>
+        <div class="cred-item">
+          <span class="cred-numero">100</span>
+          <p class="cred-label">cursos concluídos em 15 meses, incluindo Harvard e Vale do Silício</p>
+        </div>
+        <div class="cred-item">
+          <span class="cred-numero">EN</span>
+          <p class="cred-label">palestras em inglês para audiências globais corporativas</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PALESTRAS -->
+  <div class="janela">
+    <div class="janela-barra">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-g"></div>
+      <div class="dot dot-b"></div>
+      <span class="janela-label">palestras.log</span>
+    </div>
+    <div class="janela-corpo">
+      <p class="secao-titulo">Onde já palestrei</p>
+
+      <div class="palestras-grid">
+
+        <!-- DisruptHR -->
+        <a class="palestra-card com-link" href="https://disrupthr.co/vimeo-video/rh-voce-contrataria-uma-empreendedora-monique-wasserman-disrupthr-talks/" target="_blank" rel="noopener">
+          <div class="palestra-info">
+            <span class="palestra-evento">DisruptHR SP</span>
+            <p class="palestra-titulo">RH, você contrataria uma empreendedora?</p>
+            <p class="palestra-desc">Evento global de RH presente em mais de 28 países. Formato único: 5 minutos, 20 slides que avançam sozinhos. Sem enrolação, só ideia.</p>
+            <span class="palestra-ver">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Assistir palestra
+            </span>
+          </div>
+        </a>
+
+        <!-- Exponential Conference -->
+        <a class="palestra-card com-link" href="https://www.youtube.com/watch?v=oF5m2cDuX9M" target="_blank" rel="noopener">
+          <div class="palestra-info">
+            <span class="palestra-evento">Exponential Conference</span>
+            <p class="palestra-titulo">O que aprendi fazendo 100 cursos em 15 meses</p>
+            <p class="palestra-desc">Conferência de inovação e tecnologia em São Paulo reunindo comunidades de futurismo e transformação digital.</p>
+            <span class="palestra-ver">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Assistir talk
+            </span>
+          </div>
+        </a>
+
+        <!-- Oxente Class -->
+        <div class="palestra-card">
+          <div class="palestra-info">
+            <span class="palestra-evento">Oxente Class</span>
+            <p class="palestra-titulo">Desvendando a transformação digital no RH</p>
+            <p class="palestra-desc">Evento de educação e inovação com foco em transformação digital para profissionais de RH e negócios.</p>
+          </div>
+        </div>
+
+        <!-- World Creativity Day -->
+        <div class="palestra-card">
+          <div class="palestra-info">
+            <span class="palestra-evento">World Creativity Day</span>
+            <p class="palestra-titulo">Ferramentas digitais para desbloquear a sua criatividade</p>
+            <p class="palestra-desc">Movimento global presente em mais de 60 países que celebra criatividade e inovação. Edição Suzano, 2024.</p>
+          </div>
+        </div>
+
+        <!-- HackTown -->
+        <div class="palestra-card">
+          <div class="palestra-info">
+            <span class="palestra-evento">HackTown SRS</span>
+            <p class="palestra-titulo">RH: de Recursos Humanos para Robôs e Humanos</p>
+            <p class="palestra-desc">Um dos maiores festivais de inovação e tecnologia do Brasil, realizado em Santa Rita do Sapucaí, MG.</p>
+          </div>
+        </div>
+
+        <!-- Stellantis -->
+        <div class="palestra-card">
+          <div class="palestra-info">
+            <span class="palestra-evento">Stellantis Global</span>
+            <p class="palestra-titulo">IA aplicada para times corporativos globais</p>
+            <p class="palestra-desc">Palestra em inglês para time global da Stellantis, um dos maiores grupos automotivos do mundo.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- YouTube -->
+      <div class="palestras-youtube">
+        <a class="palestra-card-yt" href="https://www.youtube.com/channel/UCbqc5kF1Qfnwzdx8_NlB8Lg" target="_blank" rel="noopener">
+          <div class="yt-icon-wrap">
+            <div class="yt-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M23 7s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.2 2.8 12 2.8 12 2.8s-4.2 0-6.8.2c-.6.1-1.9.1-3 1.3C1.3 5 1 7 1 7S.7 9.1.7 11.3v2c0 2.1.3 4.2.3 4.2s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.5 21.7 12 21.7 12 21.7s4.2 0 6.8-.3c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.1.3-4.2v-2C23.3 9.1 23 7 23 7zM9.7 15.5V8.4l8.1 3.6-8.1 3.5z"/></svg>
+            </div>
+          </div>
+          <div class="yt-info">
+            <p class="yt-label">YouTube</p>
+            <p class="yt-titulo">Canal Monique Wasserman</p>
+            <p class="yt-desc">Mais conteúdos, talks e referências</p>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CONVITE VIA WHATSAPP -->
+  <div class="janela">
+    <div class="janela-barra">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-g"></div>
+      <div class="dot dot-b"></div>
+      <span class="janela-label">convite.form</span>
+    </div>
+    <div class="janela-corpo">
+      <p class="secao-titulo">Enviar convite</p>
+      <p class="wpp-intro">
+        Tem um evento, mentoria ou podcast e quer contar com a Monique?
+        Entre em contato pelo botão abaixo.
+      </p>
+      <a class="btn-wpp"
+         href="https://wa.me/5511915469517?text=Oi+Monique%2C+quero+te+convidar+para+uma+palestra"
+         target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.2-.5 0-.2 0-.4-.1-.5-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4C7.4 8.1 6.7 8.8 6.7 10s.9 2.6 1 2.7c.1.2 1.7 2.6 4.1 3.6 2.4 1 2.4.7 2.8.6.4 0 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.3-.2-.6-.3zM12.1 21.5C10.5 21.5 9 21 7.7 20.2l-.4-.2-3.8 1 1-3.7-.3-.4C3.3 15.5 2.6 13.9 2.6 12c0-5.2 4.3-9.5 9.5-9.5 2.6 0 5 1 6.8 2.7 1.8 1.8 2.7 4.1 2.7 6.8 0 5.3-4.3 9.5-9.5 9.5zm8.1-17.6C18 1.9 15.2.8 12.1.8 5.5.8.2 6.1.2 12.6c0 2.1.6 4.2 1.6 6l-1.7 6.2 6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.1-1.2-6-3.7-8.2z"/></svg>
+        Clique aqui
+      </a>
+      <p class="wpp-obs">Ao clicar, você abre uma conversa com a mensagem inicial já preenchida para ativar a automação.</p>
+    </div>
+  </div>
+
+</div>
+
+<p class="rodape">moniquetecnologia · tecnologia na pratica. resultados na vida.</p>
+
+</body>
+</html>
